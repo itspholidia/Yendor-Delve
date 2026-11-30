@@ -4200,7 +4200,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         DealDamage(primaryEffectValue, targets[0], false, caster);
         break;
     case AB_MSAGE_REINFORCEMENTS:
-        primaryEffectValue = (strnum, "%.0f", (GET_SCALING(caster, mastery)) * CalculateEffectAmplification(caster, true))
+        primaryEffectValue = (strnum, "%.0f", (GET_SCALING(caster, mastery)) * CalculateEffectAmplification(caster, true));
         bool hasSummonedRAT;
         for(int i = 0; i < 3; i++)
             {
@@ -4217,7 +4217,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
             }
             if(!hasSummonedRAT)
             {
-                message = CombineStrings("More Manrats push towards the frontline but the tunnels are too narrow.");
+                message = "More Manrats push towards the frontline. The tunnels are too narrow.";
                 AddMessageToFeed(message);
             }
         break;

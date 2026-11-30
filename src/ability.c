@@ -973,6 +973,30 @@ Ability InitAbility(ABILITY id)
             70,
             AF_TARGETS_ENEMIES
         };
+        case AB_MSAGE_ROUSING_SPEECH:
+        return (Ability)
+        {
+            id,
+            "Rousing Speech",
+            80,
+            AF_AOE + AF_TARGETS_ALLIES
+        };
+        case AB_MSAGE_PUNISH:
+        return (Ability)
+        {
+            id,
+            "Punish",
+            50,
+            AF_TARGETS_ENEMIES
+        };
+        case AB_MSAGE_REINFORCEMENTS:
+        return (Ability)
+        {
+            id,
+            "Reinforcements",
+            100,
+            AF_TARGETS_SELF
+        };
     }
 }
 

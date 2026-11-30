@@ -1325,5 +1325,45 @@ Enemy InitEnemyData(ENEMY_ID id)
             false,
         };
         break;
+        case EN_MANRAT_SAGE:
+        return (Enemy){
+            id,
+            (CreatureStats){
+                .baseStats = (CreatureBaseStats){
+                    .name = "Manrat Sage",
+                    .tileset = TL_PHOLIDIA,
+                    .tileLookupPosition = (Vector2){0, 2},
+                    .color = darkbrown,
+                    .ticksUntilNextTurn = 0,
+                    .currentHealth = 1500,
+                    .health = 1500,
+                    .currentStamina = 700,
+                    .stamina = 700,
+                    .staminaRegen = 120,
+                    .speed = 120,
+                    .defense = 260,
+                    .armor = 20,
+                    .poise = 300,
+                    .critBonus = 150,
+                    .critRate = 20,
+                    .critCounter = 0,
+                    .mastery = 0,
+                    .targetPriority = 800,
+                },
+                .statusEffects = {},
+                .encounterStats = CreateEmptyStatBonuses(),
+                .itemStats = CreateEmptyStatBonuses(),
+                .temporaryStats = {},
+                .lingeringEffects = {},
+                .abilities = InitAbilities((ABILITY[]){AB_MSAGE_ROUSING_SPEECH, AB_MSAGE_PUNISH, AB_MSAGE_REINFORCEMENTS, AB_WAIT}, 5),
+                .abilityCount = 4,
+                .creatureEffect = LE_NONE,
+            },
+            TG_WEIGHTED_RANDOM,
+            AB_MSAGE_REINFORCEMENTS,
+            "The sage gathers all who can still run and disappears into the darkness.",
+            false,
+        };
+        break;
     }
 }

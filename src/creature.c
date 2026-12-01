@@ -4214,7 +4214,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
                 message = CombineStrings((*caster).baseStats.name, " is joined by an additional Manrat, who gets ");
                 sprintf(strnum, "%d", primaryEffectValue);
                 message = CombineStrings(message, strnum);
-                message = CombineStrings(message, " Mastery.")
+                message = CombineStrings(message, " Mastery.");
                 AddCreatureToFlicker(&appState.stateData.gameState.stateData.battleState.enemies[i].stats);
                 AddMessageToFeed(message);
                 appState.stateData.gameState.stateData.battleState.enemies[i].stats.encounterStats.mastery += primaryEffectValue;

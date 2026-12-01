@@ -1333,7 +1333,7 @@ Enemy InitEnemyData(ENEMY_ID id)
                     .name = "Manrat Sage",
                     .tileset = TL_PHOLIDIA,
                     .tileLookupPosition = (Vector2){0, 2},
-                    .color = darkbrown,
+                    .color = darkgray,
                     .ticksUntilNextTurn = 0,
                     .currentHealth = 1500,
                     .health = 1500,

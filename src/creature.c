@@ -1672,12 +1672,9 @@ char *GetAbilityDescription(ABILITY id, CreatureStats *caster)
         result = CombineStrings(result, " (100 + 150% Mastery) moments to all enemies.");
         return result;
     case AB_MSAGE_ROUSING_SPEECH:
-        sprintf(strnum, "%.0f", ((20 + GET_SCALING(caster, speed) * 0.05)) * CalculateEffectAmplification(caster, true));
+        sprintf(strnum, "%.0f", (20 + (GET_SCALING(caster, mastery) * 0.2) + (caster->statusEffects[SE_BERSERK] * 0.4))* CalculateEffectAmplification(caster, true));
         result = CombineStrings("Give ", strnum);
-        result = CombineStrings(result, " (20 + 5% Speed) Shield and ");
-        sprintf(strnum, "%.0f", ((GET_SCALING(caster, mastery) * 0.2)) * CalculateEffectAmplification(caster, true));
-        result = CombineStrings(result, strnum);
-        result = CombineStrings(result, " (20% Mastery) Speed to all allies.");
+        result = CombineStrings(result, " (20 + 20% Mastery + 40% Berserk) Speed to all allies.");
         return result;
     case AB_MSAGE_PUNISH:
         sprintf(strnum, "%.0f", ((30 + GET_SCALING(caster, mastery) * 0.5)) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true));
@@ -4164,21 +4161,16 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         caster->encounterStats.speed += primaryEffectValue;
         break;
     case AB_MSAGE_ROUSING_SPEECH:
-        primaryEffectValue = (20 + (GET_SCALING(caster, speed) * 0.05)) * CalculateEffectAmplification(caster, true);
-        int speedBuff = (GET_SCALING(caster, mastery) * 0.2) * CalculateEffectAmplification(caster, true);
+        primaryEffectValue = (20 + (GET_SCALING(caster, mastery) * 0.2) + (caster->statusEffects[SE_BERSERK] * 0.4))* CalculateEffectAmplification(caster, true);
         sprintf(strnum, "%d", primaryEffectValue);
         message = CombineStrings((*caster).baseStats.name, " calls on its allies' fighting spirit, granting them ");
-        message = CombineStrings(message, strnum);
-        message = CombineStrings(message, " Shield and ");
-        sprintf(strnum, "%d", speedBuff);
         message = CombineStrings(message, strnum);
         message = CombineStrings(message, " Speed.");
         AddMessageToFeed(message);
         for (int i = 0; i < numberOfTargets; i++)
         {
             AddCreatureToFlicker(targets[i]);
-            targets[i]->encounterStats.speed += speedBuff;
-            targets[i]->encounterStats.shield += primaryEffectValue;
+            targets[i]->encounterStats.speed += primaryEffectValue;
         }
         break;
     case AB_MSAGE_PUNISH:

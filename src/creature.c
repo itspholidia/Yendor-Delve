@@ -1672,9 +1672,9 @@ char *GetAbilityDescription(ABILITY id, CreatureStats *caster)
         result = CombineStrings(result, " (100 + 150% Mastery) moments to all enemies.");
         return result;
     case AB_MSAGE_ROUSING_SPEECH:
-        sprintf(strnum, "%.0f", ((20 + GET_SCALING(caster, speed) * 0.3)) * CalculateEffectAmplification(caster, true));
+        sprintf(strnum, "%.0f", ((20 + GET_SCALING(caster, speed) * 0.05)) * CalculateEffectAmplification(caster, true));
         result = CombineStrings("Give ", strnum);
-        result = CombineStrings(result, " (20 + 30% Speed) Shield and ");
+        result = CombineStrings(result, " (20 + 5% Speed) Shield and ");
         sprintf(strnum, "%.0f", ((GET_SCALING(caster, mastery) * 0.4)) * CalculateEffectAmplification(caster, true));
         result = CombineStrings(result, strnum);
         result = CombineStrings(result, " (40% Mastery) Speed to all allies.");
@@ -4164,7 +4164,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         caster->encounterStats.speed += primaryEffectValue;
         break;
     case AB_MSAGE_ROUSING_SPEECH:
-        primaryEffectValue = (20 + GET_SCALING(caster, speed) * 0.3) * CalculateEffectAmplification(caster, true);
+        primaryEffectValue = (20 + (GET_SCALING(caster, speed) * 0.05)) * CalculateEffectAmplification(caster, true);
         int speedBuff = (GET_SCALING(caster, mastery) * 0.4) * CalculateEffectAmplification(caster, true);
         sprintf(strnum, "%d", primaryEffectValue);
         message = CombineStrings((*caster).baseStats.name, " calls on its allies' fighting spirit, granting them ");
@@ -4207,6 +4207,10 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
                 if(appState.stateData.gameState.stateData.battleState.enemies[i].stats.baseStats.currentHealth > 0) continue;
 
                 appState.stateData.gameState.stateData.battleState.enemies[i] = InitEnemyData(EN_MANRAT);
+                LingeringEffect le;
+                le.effectId = LE_ONDTH_MANRAT;
+                le.isPermanent = true;
+                ApplyLingeringEffect(&appState.stateData.gameState.stateData.battleState.enemies[i].stats, le);
                 message = CombineStrings((*caster).baseStats.name, " is joined by an additional Manrat, who gets ");
                 sprintf(strnum, "%d", primaryEffectValue);
                 AddCreatureToFlicker(&appState.stateData.gameState.stateData.battleState.enemies[i].stats);
@@ -4217,7 +4221,7 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
             }
             if(!hasSummonedRAT)
             {
-                message = "More Manrats push towards the frontline. The tunnels are too narrow.";
+                message = "More Manrats push towards the frontline. The tunnels are too narrow to accomodate them.";
                 AddMessageToFeed(message);
             }
         break;

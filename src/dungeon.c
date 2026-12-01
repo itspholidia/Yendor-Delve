@@ -507,7 +507,7 @@ Encounter GetEncounterData(ENCOUNTER_ID id)
                 (Vector2){0, 2},
                 darkgray,
                 "Backed by a number of tents, a figure quietly stands in your way.",
-                {EN_MANRAT, EN_MANRAT_SAGE, EN_MANRAT},
+                {EN_NONE, EN_MANRAT_SAGE, EN_MANRAT},
                 false,
             };
         default:

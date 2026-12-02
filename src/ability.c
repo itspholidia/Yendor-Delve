@@ -973,11 +973,11 @@ Ability InitAbility(ABILITY id)
             70,
             AF_TARGETS_ENEMIES
         };
-        case AB_MSAGE_ROUSING_SPEECH:
+        case AB_MSAGE_STALWART:
         return (Ability)
         {
             id,
-            "Rousing Speech",
+            "Stalwart",
             80,
             AF_AOE + AF_TARGETS_ALLIES
         };

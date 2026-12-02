@@ -1671,10 +1671,13 @@ char *GetAbilityDescription(ABILITY id, CreatureStats *caster)
         result = CombineStrings(result, strnum);
         result = CombineStrings(result, " (100 + 150% Mastery) moments to all enemies.");
         return result;
-    case AB_MSAGE_ROUSING_SPEECH:
-        sprintf(strnum, "%.0f", (20 + (GET_SCALING(caster, mastery) * 0.2) + (caster->statusEffects[SE_BERSERK] * 0.4))* CalculateEffectAmplification(caster, true));
-        result = CombineStrings("Give ", strnum);
-        result = CombineStrings(result, " (20 + 20% Mastery + 40% Berserk) Speed to all allies.");
+    case AB_MSAGE_STALWART:
+        sprintf(strnum, "%.0f", ((GET_SCALING(caster, speed) * 0.4))* CalculateEffectAmplification(caster, true));
+        result = CombineStrings("Lose ", strnum);
+        result = CombineStrings(result, " (40% Speed) Speed and give all allies 100 Armor for ");
+        sprintf(strnum, "%.0f", ((GET_SCALING(caster, speed) * 0.8))* CalculateEffectAmplification(caster, true));
+        result = CombineStrings(result, strnum);
+        result = CombineStrings(result, " (80% Speed) moments.");
         return result;
     case AB_MSAGE_PUNISH:
         sprintf(strnum, "%.0f", ((30 + GET_SCALING(caster, mastery) * 0.5)) * GetDamageMult(caster) * CalculateEffectAmplification(caster, true));
@@ -4160,17 +4163,27 @@ void CastAbility(ABILITY id, short cost, CreatureStats *caster, CreatureStats **
         }
         caster->encounterStats.speed += primaryEffectValue;
         break;
-    case AB_MSAGE_ROUSING_SPEECH:
-        primaryEffectValue = (20 + (GET_SCALING(caster, mastery) * 0.2) + (caster->statusEffects[SE_BERSERK] * 0.4))* CalculateEffectAmplification(caster, true);
+    case AB_MSAGE_STALWART:
+        primaryEffectValue = ((GET_SCALING(caster, speed) * 0.4))* CalculateEffectAmplification(caster, true);
         sprintf(strnum, "%d", primaryEffectValue);
-        message = CombineStrings((*caster).baseStats.name, " calls on its allies' fighting spirit, granting them ");
+        message = CombineStrings((*caster).baseStats.name, " steels its resolve, losing ");
         message = CombineStrings(message, strnum);
-        message = CombineStrings(message, " Speed.");
+        message = CombineStrings(message, " Speed and giving its other allies 100 Armor for ");
+        sprintf(strnum, "%d", (primaryEffectValue * 2));
+        message = CombineStrings(message, strnum);
+        message = CombineStrings(message, " moments.");
         AddMessageToFeed(message);
+        caster->encounterStats.speed -= primaryEffectValue;
         for (int i = 0; i < numberOfTargets; i++)
         {
             AddCreatureToFlicker(targets[i]);
-            targets[i]->encounterStats.speed += primaryEffectValue;
+            if(targets[i] != caster)
+            {
+            StatBonuses stall = CreateEmptyStatBonuses();
+            stall.armor = 100;
+            StatDebuff stallBuff = (StatDebuff){(primaryEffectValue * 2), stall};
+            ApplyStatDebuff(targets[i], stallBuff);
+            }
         }
         break;
     case AB_MSAGE_PUNISH:
